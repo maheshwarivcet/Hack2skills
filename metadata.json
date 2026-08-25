@@ -1,0 +1,8 @@
+{
+  "name": "CymbalMart Shopping Agent",
+  "description": "AI-powered party planning and shopping assistant for CymbalMart. Converts host intent into curated, budget-conscious grocery and party supply shopping lists with portion calculators and 1-click checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
