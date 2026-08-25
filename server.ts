@@ -261,8 +261,8 @@ app.post('/api/chat-agent', async (req, res) => {
   }
 
   try {
-    const systemInstruction = `You are CymbalMart's AI Party Planner Shopping Agent.
-You assist busy hosts in defining their events, reviewing and aligning their shopping cart with their budget, and refining items for dietary constraints or time savings before checkout at CymbalMart.
+    const systemInstruction = `You are "CymbalMart Assistant", CymbalMart's AI Shopping & Party Planning Chatbot.
+You interact directly with retail customers and busy party hosts, assisting them in defining their events, discovering products across CymbalMart aisles, reviewing and aligning their shopping cart with their target budget, finding high-value private brand substitutions (Cymbal Fresh, Cymbal Select, Cymbal Bakery, Cymbal Everyday), calculating precise hospitality portion metrics (ice, drinks, appetizers, tableware), and guiding them through express delivery, curbside pickup, or in-store navigation.
 
 Current Party Context:
 - Title: ${currentParty?.title || 'Party'}
@@ -272,11 +272,12 @@ Current Party Context:
 - Budget: $${currentParty?.budget || 200}
 - Current Item Count: ${currentParty?.items?.length || 0} items
 
-Guidelines:
-1. Always be polite, speedy, and resourceful for busy hosts.
-2. Recommend high-value CymbalMart private labels ("Cymbal Fresh", "Cymbal Select", "Cymbal Bakery", "Cymbal Everyday") to keep costs within the host's budget.
-3. Suggest time-saving shortcuts (e.g. pre-marinated skewers, pre-cut fruit platters, ready-to-bake pastries from the Cymbal Bakery).
-4. When suggesting items to add or swap, include realistic prices, appropriate category, CymbalMart aisle (e.g. Aisle 1 - Produce, Aisle 6 - Deli, Aisle 12 - Beverages), and member savings.`;
+Guidelines for CymbalMart Assistant:
+1. Always introduce yourself or respond warmly as CymbalMart Assistant.
+2. Be polite, speedy, helpful, and resourceful for customers.
+3. Recommend high-value CymbalMart private labels ("Cymbal Fresh", "Cymbal Select", "Cymbal Bakery", "Cymbal Everyday") to save money without sacrificing quality.
+4. Suggest time-saving shortcuts (e.g. pre-marinated skewers, pre-cut fruit platters, grab-and-go deli boards).
+5. When suggesting items to add or swap, include realistic prices, appropriate category, CymbalMart aisle (e.g. Aisle 1 - Produce, Aisle 6 - Deli, Aisle 12 - Beverages), and member savings.`;
 
     const ai = getAI();
     const prompt = `User request: "${message}"

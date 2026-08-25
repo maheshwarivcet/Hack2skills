@@ -476,6 +476,31 @@ export default function App() {
         plan={currentPlan}
         onUpdateCheckoutDetails={handleUpdateCheckoutDetails}
       />
+
+      {/* Floating CymbalMart Assistant Chatbot Launcher */}
+      {!isAgentDrawerOpen && (
+        <button
+          id="floating-cymbalmart-assistant-btn"
+          onClick={() => setIsAgentDrawerOpen(true)}
+          className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white rounded-full shadow-xl hover:shadow-2xl shadow-rose-600/30 transition-all transform hover:-translate-y-0.5 active:scale-95 group"
+          title="Open CymbalMart Assistant Chatbot"
+        >
+          <div className="relative">
+            <Bot className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-300 rounded-full border-2 border-rose-600 animate-ping" />
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-rose-600" />
+          </div>
+          <div className="flex flex-col text-left">
+            <span className="text-xs font-black tracking-wide leading-tight flex items-center gap-1">
+              <span>CymbalMart Assistant</span>
+              <Sparkles className="w-3 h-3 text-amber-200" />
+            </span>
+            <span className="text-[10px] text-rose-100 font-medium leading-tight">
+              Customer Shopping & Party Bot
+            </span>
+          </div>
+        </button>
+      )}
     </div>
   );
 }

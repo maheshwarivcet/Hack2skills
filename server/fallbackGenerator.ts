@@ -431,11 +431,43 @@ export function generateSmartChatReply(message: string, currentParty: any) {
   const budget = currentParty?.budget || 200;
   const guests = currentParty?.guestCount || 12;
 
-  if (q.includes('cut') || q.includes('save') || q.includes('cheaper') || q.includes('budget')) {
+  if (q.includes('hello') || q.includes('hi') || q.includes('who are you') || q.includes('help')) {
     return {
-      reply: `Here are 3 high-impact ways to trim your shopping cart for ${title} while keeping it fantastic:
-1. **Swap to Cymbal Store Brands**: Switch brand-name appetizers and seltzers to *Cymbal Everyday* and *Cymbal Select* to save ~$15–$25 instantly.
-2. **Batch the Signature Drink**: Instead of individual cocktail bottles, batch the punch with sparkling water and fruit juice concentrate.
+      reply: `👋 Hello! I am **CymbalMart Assistant**, your personal customer co-pilot and shopping guide.
+I'm here to help you plan events, find aisle locations, calculate exact party portions, swap for CymbalMart store brands to save money, and assist with 1-click Express Delivery or Curbside Pickup!
+
+How can I assist you with "${title}" or your shopping trip today?`,
+      suggestedItemsToAdd: [],
+      quickSuggestions: [
+        'How to cut $30 from this budget?',
+        'How much ice and cups do I need?',
+        'Show Cymbal Brand value swaps',
+        'Add vegetarian & gluten-free options',
+      ],
+    };
+  }
+
+  if (q.includes('delivery') || q.includes('curbside') || q.includes('pickup') || q.includes('hours') || q.includes('store')) {
+    return {
+      reply: `🏬 **CymbalMart Customer Fulfillment & Services**:
+- **Express 2-Hour Delivery**: Direct to your venue door with chilled insulated packaging.
+- **Curbside Pickup**: Free dedicated pickup bays with live text alerts and loading assistance.
+- **Store Hours**: Open 6:00 AM – 11:00 PM daily. Aisle navigation guides are available right in your checklist!
+- **Member Savings**: Cymbal Club members save an extra 10–25% on private brands like *Cymbal Fresh* and *Cymbal Select*.`,
+      suggestedItemsToAdd: [],
+      quickSuggestions: [
+        'Proceed to Checkout',
+        'Print Aisle Shopping Guide',
+        'How to cut $30 from this budget?',
+      ],
+    };
+  }
+
+  if (q.includes('cut') || q.includes('save') || q.includes('cheaper') || q.includes('budget') || q.includes('brand') || q.includes('discount')) {
+    return {
+      reply: `💰 **CymbalMart Assistant Budget Saving Recommendations** for ${title}:
+1. **Swap to CymbalMart Store Brands**: Switch brand-name appetizers and seltzers to *Cymbal Everyday* and *Cymbal Select* to save ~$15–$25 instantly without compromising flavor.
+2. **Batch the Signature Drink**: Dispenser punch made with cold-pressed juice concentrate and sparkling mineral water cuts beverage spend by 40%.
 3. **Consolidate Tableware**: Buying one bulk combo pack of compostable plates and napkins saves $8 over separate packs.`,
       suggestedItemsToAdd: [
         {
@@ -449,6 +481,10 @@ export function generateSmartChatReply(message: string, currentParty: any) {
           priority: 'must_have',
           dietaryTags: ['Zero Calorie', 'Gluten-Free'],
           portionRationale: 'High-value beverage bulk savings',
+          aisle: 'Aisle 12 - Beverages',
+          isCymbalBrand: true,
+          brandName: 'Cymbal Everyday',
+          memberSavings: 2.5,
         },
       ],
       quickSuggestions: [
@@ -459,9 +495,10 @@ export function generateSmartChatReply(message: string, currentParty: any) {
     };
   }
 
-  if (q.includes('vegan') || q.includes('vegetarian') || q.includes('diet') || q.includes('gluten')) {
+  if (q.includes('vegan') || q.includes('vegetarian') || q.includes('diet') || q.includes('gluten') || q.includes('allergy')) {
     return {
-      reply: `To cater seamlessly for dietary needs without cooking two separate meals, here are crowd-pleasing options:
+      reply: `🥗 **CymbalMart Assistant Dietary Guidance**:
+To cater seamlessly for dietary needs without cooking two separate meals, here are crowd-pleasing options available in our produce and deli aisles:
 - **Charcuterie Board Upgrade**: Add roasted red pepper hummus, marcona almonds, and vegan cashew cheese alongside artisan flatbread crackers.
 - **Gluten-Free Crackers & Chips**: Cymbal Select Organic Corn Tortilla Chips and Rice Crisp crackers are naturally gluten-free and loved by everyone.`,
       suggestedItemsToAdd: [
@@ -476,6 +513,10 @@ export function generateSmartChatReply(message: string, currentParty: any) {
           priority: 'recommended',
           dietaryTags: ['Vegan', 'Gluten-Free', 'Organic'],
           portionRationale: 'Satisfies vegan & gluten-free guests deliciously',
+          aisle: 'Aisle 6 - Deli & Ready-to-Heat',
+          isCymbalBrand: true,
+          brandName: 'Cymbal Fresh',
+          memberSavings: 1.5,
         },
         {
           id: 'veg-2',
@@ -488,6 +529,10 @@ export function generateSmartChatReply(message: string, currentParty: any) {
           priority: 'must_have',
           dietaryTags: ['Gluten-Free Certified', 'Vegan'],
           portionRationale: 'Certified allergy-safe cracker station',
+          aisle: 'Aisle 10 - Specialty Crackers',
+          isCymbalBrand: true,
+          brandName: 'Cymbal Select',
+          memberSavings: 1.0,
         },
       ],
       quickSuggestions: [
@@ -498,14 +543,14 @@ export function generateSmartChatReply(message: string, currentParty: any) {
     };
   }
 
-  if (q.includes('ice') || q.includes('drink') || q.includes('cup') || q.includes('bar')) {
+  if (q.includes('ice') || q.includes('drink') || q.includes('cup') || q.includes('bar') || q.includes('beverage')) {
     const iceLbs = Math.round(guests * 1.5);
     const drinks = Math.round(guests * 3);
     return {
-      reply: `For **${guests} guests**, standard event formula calculations:
-- 🧊 **Ice Requirement**: **${iceLbs} lbs** (1 lb for chilling bottles/cans in tubs + 0.5 lb for mixed drinks). That's about ${Math.ceil(iceLbs / 10)} bags of 10-lb ice.
-- 🍹 **Beverage Count**: **${drinks} servings total** (approx. 2 per guest in the first 2 hours, 1 per hour after).
-- 🥤 **Glasses/Cups**: Provide 1.5x guest count (${Math.round(guests * 1.5)} cups) and use a glassware marker so guests don't lose their cup.`,
+      reply: `🍹 **CymbalMart Assistant Beverage & Ice Calculations** for **${guests} guests**:
+- 🧊 **Ice Requirement**: **${iceLbs} lbs** (1 lb for chilling bottles/cans in coolers + 0.5 lb for drinks in glasses). We recommend ${Math.ceil(iceLbs / 10)} bags of 10-lb party ice from Aisle 18.
+- 🍹 **Beverage Servings**: **${drinks} drinks total** (2 drinks per guest in the first 2 hours, 1 drink per hour after).
+- 🥤 **Glasses & Tumblers**: Provide ${Math.round(guests * 1.5)} cups (1.5x buffer) with a glassware marker pen so cups don't get mixed up.`,
       suggestedItemsToAdd: [
         {
           id: 'ice-1',
@@ -518,6 +563,10 @@ export function generateSmartChatReply(message: string, currentParty: any) {
           priority: 'must_have',
           dietaryTags: ['Purified'],
           portionRationale: `${iceLbs} lbs calculated for ${guests} guests`,
+          aisle: 'Aisle 18 - Freezer Front / Ice Chests',
+          isCymbalBrand: true,
+          brandName: 'Cymbal Everyday',
+          memberSavings: 0.8,
         },
       ],
       quickSuggestions: [
@@ -530,19 +579,22 @@ export function generateSmartChatReply(message: string, currentParty: any) {
 
   // General helpful response
   return {
-    reply: `I have reviewed your plan for "${title}" (${guests} guests, $${budget} budget). 
-Everything is organized by CymbalMart aisles to make your shopping route as fast as possible. 
+    reply: `I'm **CymbalMart Assistant**, here to assist you with "${title}" (${guests} guests, $${budget} target budget). 
+
+Everything in your cart is organized by CymbalMart store aisles for speedy shopping. 
 
 You can ask me to:
+- Find aisle locations and store shortcuts
 - Adjust quantities for specific dietary restrictions (Vegan, Nut-Free, Gluten-Free)
-- Trim items to hit an exact dollar budget
-- Suggest quick prep shortcuts from the Cymbal Bakery or Deli
-- Calculate exact bar supplies, ice, and glassware`,
+- Trim items to hit an exact dollar budget with Cymbal Brand value swaps
+- Calculate exact bar supplies, ice, cups, and appetizers
+- Assist with Curbside Pickup or 2-Hour Delivery`,
     suggestedItemsToAdd: [],
     quickSuggestions: [
       'How to cut $30 from this budget?',
       'How much ice and cups do I need?',
       'Add vegan & gluten-free options',
+      'Tell me about Curbside Pickup & Delivery',
     ],
   };
 }

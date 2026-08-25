@@ -153,7 +153,7 @@ export const CUJStepper: React.FC<CUJStepperProps> = ({
                 <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px] font-black border border-amber-500/30">
                   3
                 </span>
-                AI Agent Co-pilot
+                CymbalMart Assistant
               </span>
               <span className="text-[10px] text-slate-400 group-hover:text-amber-300 flex items-center gap-0.5 font-semibold">
                 Chat <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
@@ -164,7 +164,7 @@ export const CUJStepper: React.FC<CUJStepperProps> = ({
             </p>
             <div className="mt-1.5 text-[10px] text-slate-400 flex items-center gap-1">
               <Bot className="w-3 h-3 text-slate-500" />
-              <span>Live conversational tuning</span>
+              <span>Interactive customer assistant</span>
             </div>
           </div>
 
